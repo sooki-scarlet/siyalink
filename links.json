@@ -1,21 +1,77 @@
 {
   "links": [
-    {"title": "감정노동 존중주간 · 부천다움 2026", "url": "https://respect-week.vercel.app/", "cat": "존중주간·부천다움", "note": "Vercel · respect-week"},
-    {"title": "존중의 한마디 (베타) · 부천다움 2026", "url": "https://quiz-talk.vercel.app/", "cat": "존중주간·부천다움", "note": "Vercel · quiz-talk"},
-    {"title": "오후 반차", "url": "https://respect-citizen-adult.vercel.app/", "cat": "존중주간·부천다움", "note": "Vercel · respect-citizen-adult"},
-    {"title": "아름다운 손, 빛나는 삶 — 2026 국제가사노동자의 날", "url": "https://sooki-scarlet.github.io/26hands-story/", "cat": "일쉼·재단", "note": "GitHub Pages · 26hands-story"},
-    {"title": "임산부 프리패스 — 부천시일쉼지원센터", "url": "https://sooki-scarlet.github.io/bucheon-maternity-pass/", "cat": "일쉼·재단", "note": "GitHub Pages · bucheon-maternity-pass"},
-    {"title": "맘편한 임산부 우선이용 — 부천여성청소년재단", "url": "https://sooki-scarlet.github.io/bucheon-women-foundation/", "cat": "일쉼·재단", "note": "GitHub Pages · bucheon-women-foundation"},
-    {"title": "맘편한 임산부 우선이용 (2)", "url": "https://sooki-scarlet.github.io/bucheon-women-foundation2/", "cat": "일쉼·재단", "note": "GitHub Pages · bucheon-women-foundation2"},
-    {"title": "퍼니 숨바꼭질 V2 — 일쉼지원센터 4주년", "url": "https://sooki-scarlet.github.io/ilshim-quiz-v2/", "cat": "일쉼·재단", "note": "GitHub Pages · ilshim-quiz-v2"},
-    {"title": "퍼니 숨바꼭질 — 일쉼지원센터 4주년", "url": "https://sooki-scarlet.github.io/ilshim-quiz/", "cat": "일쉼·재단", "note": "GitHub Pages · ilshim-quiz"},
-    {"title": "근태관리 — 팀용", "url": "https://sooki-scarlet.github.io/attendance-team/", "cat": "도구", "note": "GitHub Pages · attendance-team"},
-    {"title": "근태관리", "url": "https://sooki-scarlet.github.io/attendance/", "cat": "도구", "note": "GitHub Pages · attendance"},
-    {"title": "바른자세 가드 v0.3", "url": "https://sooki-scarlet.github.io/posture-guard/", "cat": "도구", "note": "GitHub Pages · posture-guard"},
-    {"title": "이음북클럽 (2)", "url": "https://sooki-scarlet.github.io/ieum_bookclub_2/", "cat": "독서", "note": "GitHub Pages · ieum_bookclub_2"},
-    {"title": "이음북클럽", "url": "https://sooki-scarlet.github.io/ieum_bookclub/", "cat": "독서", "note": "GitHub Pages · ieum_bookclub"},
-    {"title": "독서동행", "url": "https://sooki-scarlet.github.io/reading-log/", "cat": "독서", "note": "GitHub Pages · reading-log"},
-    {"title": "라벤더향이 피어난 잿빛 도시", "url": "https://sooki-scarlet.github.io/Gray-City/", "cat": "창작", "note": "GitHub Pages · Gray-City"}
+    {
+      "title": "감정노동 존중주간 · 부천다움 2026",
+      "url": "https://respect-week.vercel.app/",
+      "cat": "존중주간·부천다움",
+      "note": "Vercel · respect-week"
+    },
+    {
+      "title": "존중의 한마디 (베타) · 부천다움 2026",
+      "url": "https://quiz-talk.vercel.app/",
+      "cat": "존중주간·부천다움",
+      "note": "Vercel · quiz-talk"
+    },
+    {
+      "title": "오후 반차",
+      "url": "https://respect-citizen-adult.vercel.app/",
+      "cat": "존중주간·부천다움",
+      "note": "Vercel · respect-citizen-adult"
+    },
+    {
+      "title": "아름다운 손, 빛나는 삶 — 2026 국제가사노동자의 날",
+      "url": "https://sooki-scarlet.github.io/26hands-story/",
+      "cat": "일쉼·재단",
+      "note": "GitHub Pages · 26hands-story"
+    },
+    {
+      "title": "임산부 프리패스 — 부천시일쉼지원센터",
+      "url": "https://sooki-scarlet.github.io/bucheon-maternity-pass/",
+      "cat": "일쉼·재단",
+      "note": "GitHub Pages · bucheon-maternity-pass"
+    },
+    {
+      "title": "맘편한 임산부 우선이용 — 부천여성청소년재단",
+      "url": "https://sooki-scarlet.github.io/bucheon-women-foundation/",
+      "cat": "일쉼·재단",
+      "note": "GitHub Pages · bucheon-women-foundation"
+    },
+    {
+      "title": "맘편한 임산부 우선이용 (2)",
+      "url": "https://sooki-scarlet.github.io/bucheon-women-foundation2/",
+      "cat": "일쉼·재단",
+      "note": "GitHub Pages · bucheon-women-foundation2"
+    },
+    {
+      "title": "퍼니 숨바꼭질 V2 — 일쉼지원센터 4주년",
+      "url": "https://sooki-scarlet.github.io/ilshim-quiz-v2/",
+      "cat": "일쉼·재단",
+      "note": "GitHub Pages · ilshim-quiz-v2"
+    },
+    {
+      "title": "퍼니 숨바꼭질 — 일쉼지원센터 4주년",
+      "url": "https://sooki-scarlet.github.io/ilshim-quiz/",
+      "cat": "일쉼·재단",
+      "note": "GitHub Pages · ilshim-quiz"
+    },
+    {
+      "title": "바른자세 가드 v0.3",
+      "url": "https://sooki-scarlet.github.io/posture-guard/",
+      "cat": "도구",
+      "note": "GitHub Pages · posture-guard"
+    },
+    {
+      "title": "독서동행",
+      "url": "https://sooki-scarlet.github.io/reading-log/",
+      "cat": "독서",
+      "note": "GitHub Pages · reading-log"
+    },
+    {
+      "title": "라벤더향이 피어난 잿빛 도시",
+      "url": "https://sooki-scarlet.github.io/Gray-City/",
+      "cat": "창작",
+      "note": "GitHub Pages · Gray-City"
+    }
   ],
   "hide": [],
   "rename": {}
