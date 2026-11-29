@@ -69,8 +69,14 @@
     {
       "title": "바른자세 가드",
       "url": "https://sooki-scarlet.github.io/posture-guard/",
-      "cat": "개인",
+      "cat": "도구",
       "note": "바른 자세 알림 도구 v0.3"
+    },
+    {
+      "title": "글줍",
+      "url": "https://sooki-scarlet.github.io/geuljup/",
+      "cat": "도구",
+      "note": "책·종이 사진에서 글(형광펜·밑줄 문장) 꺼내 모으기"
     },
     {
       "title": "이음북클럽 (회원용)",
