@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>시야링크</title>
-<meta name="theme-color" content="#0b0a0e">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -13,107 +13,67 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 밤의 개인 보석함. 조용하지만 반짝임이 있는 것.
-   IDEA: 검정 벨벳 위에 핑크 하트 핀이 꽂힌 보석함 — 아이콘과 같은 세계.
-   PICTURE: 반짝이 깔린 검정 머리 + 핑크로 빛나는 고정 카드, 아래 서랍 목록.
-   COLOUR and TYPE: 깊은 검정·차콜, 핑크 #ff5fa2 강조, 은색 보조. IBM Plex Sans KR.
-   LAYOUT: 한 칸. 엄지로 누르기 좋은 큰 줄, 웹에선 고정카드 여러 열. */
-:root{color-scheme:dark;--bg:#0b0a0e;--bg2:#141219;--ink:#f4eef4;--sub:#a59cab;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.04);--pink:#ff5fa2;--pink2:#ff9cc8;--deep:#c21e66;--silver:#d6d2de}
+/* VOICE: 깨끗하고 또렷한 개인 링크장. 흰 바탕, 검정 글씨, 핑크는 포인트만.
+   IDEA: 흰 종이 위 검정 잉크와 핑크 하트 스티커.
+   PICTURE: 링크 목록 자체. 고정 카드는 흰 카드에 핑크 테두리.
+   COLOUR and TYPE: 흰 #ffffff, 검정 #141114, 핑크 #ff3d8b. IBM Plex Sans KR.
+   LAYOUT: 한 칸, 큰 글씨와 넓은 줄. */
+:root{color-scheme:light;--bg:#ffffff;--soft:#faf6f8;--ink:#33303a;--sub:#5f5762;--line:#ece4e9;--pink:#ff3d8b;--pink2:#ff8dbb;--pinkbg:#fff0f6;--black:#45404c}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
- background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 100% 0%,rgba(255,95,162,.10),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(214,210,222,.06),transparent 60%),linear-gradient(160deg,#17141c 0%,#0b0a0e 45%,#060508 100%)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button,input{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--pink2);outline-offset:2px}
-header{position:relative;overflow:hidden;padding:26px max(4vw,16px) 20px;border-bottom:1px solid var(--line);
- background:linear-gradient(135deg,#2a2630 0%,#121016 50%,#09080b 100%)}
-header::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
- background-image:radial-gradient(1.2px 1.2px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 28% 70%,#ffc2dd,transparent),radial-gradient(1.4px 1.4px at 46% 30%,#e9e6f0,transparent),radial-gradient(1px 1px at 63% 78%,#ff9cc8,transparent),radial-gradient(1.6px 1.6px at 78% 18%,#fff,transparent),radial-gradient(1px 1px at 88% 60%,#e9e6f0,transparent),radial-gradient(1.2px 1.2px at 94% 34%,#ffc2dd,transparent),radial-gradient(1px 1px at 6% 82%,#fff,transparent),radial-gradient(1px 1px at 38% 12%,#ffc2dd,transparent),radial-gradient(1.2px 1.2px at 55% 55%,#fff,transparent)}
-header::after{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;height:180%;pointer-events:none;
- background:linear-gradient(115deg,transparent 35%,rgba(214,210,222,.07) 48%,rgba(255,95,162,.05) 55%,transparent 66%)}
-.wrap{max-width:900px;margin:0 auto;position:relative;z-index:1}
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.mark{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 14px rgba(255,79,154,.45))}
-h1{margin:0;font-size:30px;line-height:1.05;font-weight:700;flex:1;letter-spacing:-.01em}
-h1 b{font-weight:700;background:linear-gradient(90deg,#fff 0%,var(--pink2) 70%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 small{display:block;font-size:13px;font-weight:400;color:var(--sub);margin-top:7px;letter-spacing:0}
-.tool{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--ink);border-radius:999px;min-height:44px;padding:0 18px;backdrop-filter:blur(6px)}
-.tool.on{background:linear-gradient(135deg,var(--pink2),var(--pink) 55%,var(--deep));border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(255,79,154,.35)}
-#q{width:100%;margin-top:18px;min-height:50px;border-radius:999px;border:1px solid rgba(255,255,255,.12);padding:0 20px;background:rgba(0,0,0,.35);color:var(--ink)}
-#q::placeholder{color:#857c8c}
-#q:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 4px rgba(255,95,162,.15)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none;position:sticky;top:0;z-index:5;background:rgba(11,10,14,.82);backdrop-filter:blur(10px)}
-.chip{flex:none;min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:7px;font-size:14px;color:#d9d1dc}
-.chip i{width:8px;height:8px;border-radius:50%;display:inline-block;box-shadow:0 0 8px currentColor}
-.chip.on{background:linear-gradient(135deg,var(--pink2),var(--pink) 60%,var(--deep));color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(255,79,154,.3)}
-main{padding:8px max(4vw,16px) 70px}
-.note{font-size:13px;color:var(--sub);margin:10px 0}
-h2{font-size:15px;font-weight:500;margin:28px 0 10px;display:flex;align-items:center;gap:9px;color:var(--silver)}
-h2 i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 10px currentColor}
-h2 span{font-weight:400;color:var(--sub);font-size:13px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header{padding:24px max(4vw,16px) 18px;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;flex:none}
+h1{margin:0;font-size:28px;line-height:1.1;font-weight:700;flex:1;color:var(--black)}
+h1 b{font-weight:700}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:6px}
+.tool{background:var(--black);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:500}
+.tool:hover{background:#56505e}
+.tool:disabled{opacity:.6}
+#q{width:100%;margin-top:18px;min-height:52px;border-radius:999px;border:1.5px solid var(--line);padding:0 20px;background:var(--soft);color:var(--ink)}
+#q::placeholder{color:#8f8691}
+#q:focus{border-color:var(--pink);outline:none;background:#fff;box-shadow:0 0 0 4px var(--pinkbg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none;position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;gap:7px;font-size:15px;color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chip.on{background:var(--black);color:#fff;border-color:var(--black)}
+main{padding:6px max(4vw,16px) 70px}
+.note{font-size:14px;color:var(--sub);margin:12px 0}
+h2{font-size:15px;font-weight:700;margin:28px 0 10px;display:flex;align-items:center;gap:8px;color:var(--black)}
+h2 i{width:9px;height:9px;border-radius:50%}
+h2 span{font-weight:500;color:var(--pink);font-size:14px}
 .pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-.pin{display:block;position:relative;min-height:92px;padding:16px 18px;border-radius:18px;overflow:hidden;
- background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%),linear-gradient(135deg,#1d1a22,#0e0d11);
- border:1px solid rgba(255,156,200,.18);box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .15s,border-color .15s,box-shadow .15s}
-.pin::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 65%);opacity:.35}
-.pin:hover{transform:translateY(-2px);border-color:rgba(255,95,162,.55);box-shadow:0 14px 34px rgba(255,79,154,.18)}
-.pin b{display:block;font-weight:500;line-height:1.4;position:relative}
-.pin em{font-style:normal;font-size:12px;color:var(--sub);position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:8px}
-.pin em::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
-ul{list-style:none;margin:0;padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-right:8px;transition:background .15s}
+.pin{display:block;position:relative;min-height:88px;padding:16px 18px;border-radius:18px;background:var(--pinkbg);border:1.5px solid #ffd3e5;transition:border-color .15s,transform .15s}
+.pin:hover{border-color:var(--pink);transform:translateY(-2px)}
+.pin b{display:block;font-weight:700;font-size:17px;line-height:1.4}
+.pin em{font-style:normal;font-size:13px;color:var(--sub);display:block;margin-top:6px}
+ul{list-style:none;margin:0;padding:0;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-right:10px}
 li:last-child{border-bottom:0}
-li:hover{background:rgba(255,95,162,.06)}
-li a{flex:1;display:flex;align-items:center;gap:13px;min-height:56px;padding:8px 14px}
-li a i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-li a span{display:block;line-height:1.35}
-li a em{display:block;font-style:normal;font-size:12px;color:var(--sub)}
-.sm{flex:none;min-height:36px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;padding:0 12px;color:#d9d1dc}
-.sm:hover{border-color:var(--pink);color:#fff}
-.ed{display:none}body.edit .ed{display:inline-block}
+li:hover{background:var(--soft)}
+li a{flex:1;display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 16px}
+li a i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+li a span{display:block;line-height:1.4;font-size:17px;font-weight:500;color:var(--black)}
+li a em{display:block;font-style:normal;font-size:14px;color:var(--sub);margin-top:2px}
+.sm{flex:none;min-height:38px;min-width:48px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;padding:0 14px;color:var(--ink)}
+.sm:hover{border-color:var(--pink);color:var(--pink)}
 .empty{padding:50px 10px;color:var(--sub);text-align:center}
-.empty b{color:var(--pink2)}
-.add{display:none;width:100%;min-height:52px;border-radius:16px;border:1px dashed rgba(255,156,200,.35);background:rgba(255,95,162,.05);font-weight:500;color:var(--pink2)}
-.add:hover{background:rgba(255,95,162,.12)}
-body.edit .add{display:block}
-.tools{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px}
-dialog{border:1px solid rgba(255,156,200,.2);border-radius:22px;padding:0;width:min(520px,94vw);color:var(--ink);
- background:linear-gradient(160deg,#1d1a22,#0e0d11);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03)}
-dialog::backdrop{background:rgba(5,4,7,.7);backdrop-filter:blur(3px)}
-form{padding:24px;display:grid;gap:13px}
-form h3{margin:0;font-size:20px}
-label{display:grid;gap:5px;font-size:13px;color:var(--sub)}
-form input,form select,form textarea{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.35);padding:8px 13px;color:var(--ink)}
-form input:focus,form select:focus,form textarea:focus{border-color:var(--pink);outline:none}
-textarea{min-height:200px;font-size:14px;line-height:1.5}
-.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.btn{min-height:46px;border-radius:999px;border:0;padding:0 22px;color:#fff;font-weight:500;background:linear-gradient(135deg,var(--pink2),var(--pink) 55%,var(--deep));box-shadow:0 6px 18px rgba(255,79,154,.3)}
-.btn.ghost{background:rgba(255,255,255,.06);box-shadow:none;color:var(--ink)}
-.chk{display:flex;align-items:center;gap:8px;color:var(--ink)}
-.chk input{min-height:auto;width:20px;height:20px;accent-color:var(--pink)}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink),var(--deep));color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 8px 24px rgba(255,79,154,.35);max-width:92vw}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--black);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw}
 #toast.show{opacity:1}
-@media(prefers-reduced-motion:reduce){#toast,.pin,li{transition:none}.pin:hover{transform:none}}
-@media(max-width:600px){h1{font-size:26px}.mark{width:40px;height:40px}li a em{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-.add.hot{border-style:solid;border-color:rgba(255,95,162,.45);background:linear-gradient(135deg,rgba(255,156,200,.14),rgba(194,30,102,.12));color:#fff}
-.glist{display:grid;gap:6px;max-height:46vh;overflow:auto}
-.gi{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.gi input{width:20px;height:20px;min-height:auto;margin-top:2px;accent-color:var(--pink);flex:none}
-.gi b{display:block;font-weight:500;line-height:1.35}
-.gi small{display:block;color:var(--sub);font-size:12px;overflow-wrap:anywhere}
-.gi.have{opacity:.5}
-.sync{display:inline-flex;align-items:center;gap:6px}
-.sync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,#857c8c);box-shadow:0 0 8px var(--c,#857c8c)}
+@media(prefers-reduced-motion:reduce){#toast,.pin{transition:none}.pin:hover{transform:none}}
+@media(max-width:600px){h1{font-size:25px}.mark{width:38px;height:38px}li a em{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="top">
     <svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mh" gradientUnits="userSpaceOnUse" cx="196" cy="168" r="270"><stop offset="0" stop-color="#ffb3d4"/><stop offset=".38" stop-color="#ff6aa8"/><stop offset=".75" stop-color="#e0337a"/><stop offset="1" stop-color="#a8195a"/></radialGradient></defs><path d="M256 394 C150 322 102 264 102 204 C102 158 138 126 180 126 C214 126 240 146 256 174 C272 146 298 126 332 126 C374 126 410 158 410 204 C410 264 362 322 256 394 Z" fill="url(#mh)"/></svg><h1><b>시야링크</b><small id="count">내가 만든 것들로 바로 가는 내 페이지</small></h1>
-    <button class="tool" id="instBtn" type="button" hidden>앱 설치</button><button class="tool" id="editBtn" type="button">정리함</button>
+    <button class="tool" id="instBtn" type="button" hidden>앱 설치</button><button class="tool" id="scanBtn" type="button">새로 찾기</button>
   </div>
   <input id="q" type="search" placeholder="제목·메모로 찾기" autocomplete="off">
 </div></header>
@@ -121,35 +81,14 @@ textarea{min-height:200px;font-size:14px;line-height:1.5}
 <main><div class="wrap">
   <p class="note" id="status"></p>
   <div id="list"></div>
-  <div class="tools ed2"><button class="add hot" id="scanBtn" type="button">배포 목록 새로 찾기</button><button class="add" id="addBtn" type="button">＋ 이 기기에만 링크 넣기</button><button class="add" id="bulkBtn" type="button">여러 개 붙여넣기</button><button class="add" id="expBtn" type="button">내 목록 내보내기(백업·기기 옮기기)</button></div>
 </div></main>
 
-<dialog id="dlg"><form id="frm">
-  <h3 id="fh">링크 넣기</h3>
-  <label>제목<input id="fTitle" required maxlength="120"></label>
-  <label>주소 (https://로 시작)<input id="fUrl" type="url" required placeholder="https://claude.ai/artifact/…"></label>
-  <label>서랍<select id="fCat"></select></label>
-  <label id="newCatL" hidden>새 서랍 이름<input id="fNewCat" maxlength="20"></label>
-  <label>메모 (선택)<input id="fNote" maxlength="80"></label>
-  <label class="chk"><input type="checkbox" id="fPin">맨 위에 고정</label>
-  <div class="row">
-    <button type="button" class="btn ghost" id="fDel" hidden>삭제</button>
-    <button type="button" class="btn ghost" id="fCancel">취소</button>
-    <button type="submit" class="btn">저장</button>
-  </div>
-</form></dialog>
-<dialog id="bulk"><form id="bfrm">
-  <h3>여러 개 붙여넣기</h3>
-  <label>한 줄에 하나씩: 제목 | 주소 | 서랍(선택)<textarea id="bText" placeholder="일쉼 월별 현황 | https://claude.ai/artifact/… | 업무"></textarea></label>
-  <p class="note" id="bInfo"></p>
-  <div class="row"><button type="button" class="btn ghost" id="bCancel">닫기</button><button type="submit" class="btn">넣기</button></div>
-</form></dialog>
 <div id="toast"></div>
 
 <script>
 {
-const COLORS={"배포 앱":"#ff5fa2","업무":"#ff8fc0","연구":"#c9a7ff","배움":"#7fe0d0","독서":"#ffc46b","앱":"#f7a1c4","생활":"#d6d2de"};
-const PAL=["#ff7eb6","#b9a4ff","#8ad8ff","#ffb38a","#e9e6f0","#f7a1c4"];
+const COLORS={"배포 앱":"#ff3d8b","업무":"#5c5664","연구":"#8a5cf6","배움":"#0fa68f","독서":"#e8a317","앱":"#ff7aae","생활":"#9a929d"};
+const PAL=["#ff3d8b","#5c5664","#8a5cf6","#0fa68f","#e8a317","#ff7aae"];
 const USERS=["sooki-scarlet","commonsiya"],SELF="siyalink";
 const KEY="siyalink.v1",SK="siyalink.scan",HOURS=6;
 const $=s=>document.querySelector(s);
@@ -174,15 +113,14 @@ function all(){
     out.push({...i,id:i.id||("x"+k),kind,title:(shared.rename||{})[i.url]||(shared.rename||{})[k]||i.title||host(i.url),opened:opened[k]||0})};
   (shared.links||[]).forEach(i=>push(i,"shared"));
   scanned.forEach(i=>push(i,"scan"));
-  local.forEach(i=>push(i,"local"));
   return out;
 }
 const cats=L=>{const s=Object.keys(COLORS);for(const i of L)if(i.cat&&!s.includes(i.cat))s.push(i.cat);return s.filter(c=>L.some(i=>i.cat===c))};
 
 function row(i){
-  return `<li style="--c:${colorOf(i.cat||"")}"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(norm(i.url))}"><i></i><div><span>${esc(i.title)}</span><em>${esc(i.note||host(i.url))}${i.kind==="local"?" · 이 기기에만":""}</em></div></a>
+  return `<li style="--c:${colorOf(i.cat||"")}"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(norm(i.url))}"><i></i><div><span>${esc(i.title)}</span><em>${esc(i.note||host(i.url))}</em></div></a>
   <button class="sm cp" type="button" data-u="${esc(i.url)}" aria-label="주소 복사">복사</button>
-  ${i.kind==="local"?`<button class="sm ed" type="button" data-e="${esc(i.id)}">편집</button>`:""}</li>`;
+</li>`;
 }
 function render(){
   const L=all(),C=cats(L);
@@ -211,44 +149,9 @@ $("#q").addEventListener("input",e=>{q=e.target.value;render()});
 async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(x){toast("복사가 막혔어요")}}
 $("#list").addEventListener("click",e=>{
   const cp=e.target.closest(".cp");if(cp){e.preventDefault();copy(cp.dataset.u,"주소를 복사했어요");return}
-  const ed=e.target.closest("[data-e]");if(ed){openForm(local.find(i=>i.id===ed.dataset.e));return}
   const a=e.target.closest("a[data-k]");
   if(a){opened[a.dataset.k]=Date.now();ls.set("siyalink.opened",JSON.stringify(opened));setTimeout(render,300)}
 });
-$("#editBtn").addEventListener("click",()=>{document.body.classList.toggle("edit");$("#editBtn").classList.toggle("on")});
-$("#addBtn").addEventListener("click",()=>openForm(null));
-
-/* 이 기기에만 넣는 링크 */
-function fillCats(sel){const o=[...new Set([...Object.keys(COLORS),...cats(all())])];$("#fCat").innerHTML=o.map(c=>`<option${c===sel?" selected":""}>${esc(c)}</option>`).join("")+`<option value="__new">＋ 새 서랍 만들기</option>`;$("#newCatL").hidden=true}
-$("#fCat").addEventListener("change",e=>{$("#newCatL").hidden=e.target.value!=="__new"});
-function openForm(i){
-  editing=i||null;$("#fh").textContent=i?"링크 고치기":"링크 넣기 (이 기기에만)";
-  $("#fTitle").value=i?.title||"";$("#fUrl").value=i?.url||"";$("#fNote").value=i?.note||"";$("#fPin").checked=!!i?.pin;$("#fNewCat").value="";
-  fillCats(i?.cat||(cat!=="전체"&&cat!=="고정"?cat:"업무"));
-  const d=$("#fDel");d.hidden=!i;d.textContent="삭제";d.dataset.arm="";
-  $("#dlg").showModal();
-}
-$("#fCancel").addEventListener("click",()=>$("#dlg").close());
-$("#fDel").addEventListener("click",e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="한 번 더 눌러 삭제";return}
-  local=local.filter(i=>i!==editing);persist();render();$("#dlg").close();toast("지웠어요")});
-$("#frm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const url=$("#fUrl").value.trim();if(!okUrl(url)){toast("http(s):// 주소만 넣을 수 있어요");return}
-  let c=$("#fCat").value;if(c==="__new")c=$("#fNewCat").value.trim()||"기타";
-  const body={title:$("#fTitle").value.trim()||host(url),url,cat:c,note:$("#fNote").value.trim(),pin:$("#fPin").checked};
-  if(editing)Object.assign(editing,body);else local.push({id:uid(),t:new Date().toISOString(),...body});
-  persist();render();$("#dlg").close();toast("저장했어요");
-});
-function parse(text){const out=[];for(const line of text.split(/\r?\n/)){const p=line.split("|").map(x=>x.trim());const ui=p.findIndex(okUrl);if(ui<0)continue;const url=p[ui],rest=p.filter((x,j)=>j!==ui);out.push({title:rest[0]||host(url),url,cat:rest[1]||"",note:rest[2]||""})}return out}
-$("#bulkBtn").addEventListener("click",()=>{$("#bText").value="";$("#bInfo").textContent="";$("#bulk").showModal()});
-$("#bCancel").addEventListener("click",()=>$("#bulk").close());
-$("#bText").addEventListener("input",e=>{const n=parse(e.target.value).length;$("#bInfo").textContent=n?`주소가 있는 줄 ${n}개를 찾았어요.`:""});
-$("#bfrm").addEventListener("submit",e=>{e.preventDefault();const got=parse($("#bText").value);if(!got.length){toast("주소가 있는 줄이 없어요");return}
-  const have=new Set(all().map(i=>norm(i.url)));let n=0;got.forEach(g=>{if(have.has(norm(g.url)))return;local.push({id:uid(),t:new Date().toISOString(),pin:false,...g});have.add(norm(g.url));n++});
-  persist();render();$("#bulk").close();toast(`${n}개 넣었어요`)});
-$("#expBtn").addEventListener("click",()=>{const L=all();if(!L.length){toast("내보낼 링크가 없어요");return}
-  copy(L.map(i=>[i.title,i.url,i.cat||"",i.note||""].join(" | ")).join("\n"),"목록을 복사했어요")});
-
 /* links.json: 클로드가 관리하는 공통 목록(추가·제목 바꾸기·숨기기) */
 async function loadShared(){
   try{const r=await fetch("links.json",{cache:"no-store"});if(r.ok){const j=await r.json();shared={links:j.links||[],hide:j.hide||[],rename:j.rename||{}};render()}}catch(e){}
@@ -288,7 +191,7 @@ async function scan(force){
   }catch(e){note=e.status===403?"GitHub 조회가 잠시 막혔어요. 저장해 둔 목록을 보여 드려요.":"인터넷이 안 돼서 저장해 둔 목록을 보여 드려요."}
   render();
 }
-$("#scanBtn").addEventListener("click",async()=>{await scan(true);toast(note||"배포 목록을 새로 찾았어요")});
+$("#scanBtn").addEventListener("click",async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="찾는 중…";await scan(true);b.disabled=false;b.textContent="새로 찾기";toast(note||"배포 목록을 새로 찾았어요")});
 
 /* 앱 설치 */
 let deferred=null;
