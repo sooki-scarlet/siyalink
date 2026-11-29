@@ -74,6 +74,7 @@ li a em{display:block;font-style:normal;font-size:14px;color:var(--sub);margin-t
 .tools{display:none;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:14px 0 4px}
 body.edit .tools{display:grid}
 .add{min-height:50px;border-radius:14px;border:1.5px dashed #ffb3d1;background:var(--pinkbg);font-weight:500;color:#c2185b}
+.add.plain2{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .add.danger{border:1.5px solid #f1b5b9;background:#fff6f6;color:#c62832}
 .add.danger.armed{background:#d93a44;border-color:#d93a44;color:#fff;font-weight:700}
 .sm.del{color:#c2185b}
@@ -117,7 +118,7 @@ form.f input:focus,form.f select:focus{border-color:var(--pink);outline:none}
 <main><div class="wrap">
   <div class="tools">
     <button class="add" id="addBtn" type="button">＋ 내가 만든 것 넣기</button>
-    <button class="add danger" id="resetBtn" type="button">초기화</button>
+    <button class="add plain2" id="bkBtn" type="button">백업 · 복원</button><button class="add danger" id="resetBtn" type="button">초기화</button>
   </div>
   <p class="note" id="status"></p>
   <div id="list"></div>
@@ -146,6 +147,13 @@ form.f input:focus,form.f select:focus{border-color:var(--pink);outline:none}
     <button type="button" class="btn ghost" id="fCancel">취소</button>
     <button type="submit" class="btn pink">저장</button>
   </div>
+</form></dialog>
+<dialog id="bk"><form class="f" id="bkfrm">
+  <h3>백업 · 복원</h3>
+  <p class="note" style="margin:0">이 기기에서 넣은 것·고친 것·나중에 볼 링크를 글자로 옮겨요. 메모장이나 카톡 나에게 보내기에 붙여 두면 돼요.</p>
+  <button type="button" class="btn" id="bkCopy">백업 복사하기</button>
+  <label>복원: 백업해 둔 글자를 붙여넣으세요<textarea id="bkText" rows="5" style="min-height:120px;border-radius:12px;border:1.5px solid var(--line);padding:10px;font-size:14px"></textarea></label>
+  <div class="row"><button type="button" class="btn ghost" id="bkClose">닫기</button><button type="submit" class="btn pink">복원하기</button></div>
 </form></dialog>
 <div id="toast"></div>
 <script>
@@ -270,6 +278,26 @@ $("#rfrm").addEventListener("submit",e=>{
   toast(cut?`넣었어요 · 오래된 ${cut}개는 지웠어요`:"넣었어요");
 });
 
+
+/* 백업 · 복원 (필요할 때만) */
+$("#bkBtn").addEventListener("click",()=>{$("#bkText").value="";$("#bk").showModal()});
+$("#bkClose").addEventListener("click",()=>$("#bk").close());
+$("#bkCopy").addEventListener("click",async()=>{
+  const txt="SIYALINK1:"+JSON.stringify({mine,refs,at:new Date().toISOString()});
+  try{await navigator.clipboard.writeText(txt);toast("백업을 복사했어요. 메모장 등에 붙여 두세요")}
+  catch(e){$("#bkText").value=txt;$("#bkText").select();toast("자동 복사가 막혀서 아래 칸에 넣었어요. 직접 복사해 주세요")}
+});
+$("#bkfrm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const t=$("#bkText").value.trim();
+  try{
+    if(!t.startsWith("SIYALINK1:"))throw 0;
+    const d=JSON.parse(t.slice(10));
+    if(!d.mine||!Array.isArray(d.refs))throw 0;
+    mine={added:d.mine.added||[],hidden:d.mine.hidden||[],edits:d.mine.edits||{}};refs=d.refs.slice(0,MAXREF);
+    saveMine();ls.set(RK,refs);render();$("#bk").close();toast("복원했어요");
+  }catch(x){toast("시야링크 백업 글자가 아니에요")}
+});
 /* 기본 목록 불러오기 (모든 기기 공통) */
 const cached=ls.get("siyalink.base",null);if(cached)base=cached;
 fetch("links.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.links)){base=j.links.filter(x=>okUrl(x.url)&&!(j.hide||[]).map(norm).includes(norm(x.url)));ls.set("siyalink.base",base);render()}}).catch(()=>{});
