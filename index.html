@@ -74,7 +74,8 @@ li a em{display:block;font-style:normal;font-size:14px;color:var(--sub);margin-t
 .tools{display:none;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:14px 0 4px}
 body.edit .tools{display:grid}
 .add{min-height:50px;border-radius:14px;border:1.5px dashed #ffb3d1;background:var(--pinkbg);font-weight:500;color:#c2185b}
-.add.plain{border-color:var(--line);background:#fff;color:var(--sub)}
+.add.danger{border:1.5px solid #f1b5b9;background:#fff6f6;color:#c62832}
+.add.danger.armed{background:#d93a44;border-color:#d93a44;color:#fff;font-weight:700}
 .sm.del{color:#c2185b}
 .refbox{margin-top:34px;padding:18px;border-radius:18px;background:var(--soft);border:1.5px solid var(--line)}
 .refbox h2{margin:0 0 4px}
@@ -116,7 +117,7 @@ form.f input:focus,form.f select:focus{border-color:var(--pink);outline:none}
 <main><div class="wrap">
   <div class="tools">
     <button class="add" id="addBtn" type="button">＋ 내가 만든 것 넣기</button>
-    <button class="add plain" id="resetBtn" type="button">기본 목록으로 되돌리기</button>
+    <button class="add danger" id="resetBtn" type="button">초기화</button>
   </div>
   <p class="note" id="status"></p>
   <div id="list"></div>
@@ -254,8 +255,8 @@ $("#frm").addEventListener("submit",e=>{
   saveMine();render();$("#dlg").close();toast("저장했어요");
 });
 $("#resetBtn").addEventListener("click",e=>{
-  const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="한 번 더 누르면 되돌려요 (넣은 것·고친 것이 사라져요)";setTimeout(()=>{b.dataset.arm="";b.textContent="기본 목록으로 되돌리기"},4000);return}
-  mine={added:[],hidden:[],edits:{}};saveMine();b.dataset.arm="";b.textContent="기본 목록으로 되돌리기";render();toast("기본 목록으로 되돌렸어요");
+  const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="정말 초기화할까요? 한 번 더 누르면 넣은 것·고친 것이 모두 지워져요";b.classList.add("armed");setTimeout(()=>{b.dataset.arm="";b.textContent="초기화";b.classList.remove("armed")},5000);return}
+  mine={added:[],hidden:[],edits:{}};saveMine();b.dataset.arm="";b.textContent="초기화";b.classList.remove("armed");render();toast("초기화했어요");
 });
 
 /* 나중에 볼 링크: 설명 + 주소, 10개 넘으면 오래된 것부터 자동 삭제 */
