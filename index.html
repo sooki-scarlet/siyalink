@@ -67,131 +67,211 @@ li a em{display:block;font-style:normal;font-size:14px;color:var(--sub);margin-t
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast,.pin{transition:none}.pin:hover{transform:none}}
 @media(max-width:600px){h1{font-size:25px}.mark{width:38px;height:38px}li a em{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+.tool.ghost{background:#fff;color:var(--black);border:1.5px solid var(--line)}
+.tool.on{background:var(--pink);color:#fff}
+.ed{display:none}body.edit .ed{display:inline-flex;align-items:center}
+.tools{display:none;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:14px 0 4px}
+body.edit .tools{display:grid}
+.add{min-height:50px;border-radius:14px;border:1.5px dashed #ffb3d1;background:var(--pinkbg);font-weight:500;color:#c2185b}
+.add.plain{border-color:var(--line);background:#fff;color:var(--sub)}
+.sm.del{color:#c2185b}
+.refbox{margin-top:34px;padding:18px;border-radius:18px;background:var(--soft);border:1.5px solid var(--line)}
+.refbox h2{margin:0 0 4px}
+.refbox p{margin:0 0 12px;font-size:14px;color:var(--sub)}
+.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px;margin-bottom:12px}
+.quick input{min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;background:#fff;color:var(--ink)}
+.quick input:focus{border-color:var(--pink);outline:none}
+.quick button{min-height:46px;border-radius:12px;border:0;background:var(--black);color:#fff;padding:0 18px;font-weight:500}
+.refbox ul{background:#fff}
+.reflink{flex:1;display:block;padding:12px 16px;min-height:58px}
+.reflink span{display:block;font-size:16px;font-weight:500;color:var(--black);line-height:1.4}
+.reflink em{display:block;font-style:normal;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,94vw);background:#fff;color:var(--ink);box-shadow:0 24px 70px rgba(40,20,40,.25)}
+dialog::backdrop{background:rgba(40,30,45,.35)}
+form.f{padding:22px;display:grid;gap:12px}
+form.f h3{margin:0;font-size:20px;color:var(--black)}
+form.f label{display:grid;gap:5px;font-size:14px;color:var(--sub)}
+form.f input,form.f select{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:8px 13px;color:var(--ink);font-size:16px}
+form.f input:focus,form.f select:focus{border-color:var(--pink);outline:none}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn{min-height:46px;border-radius:999px;border:0;padding:0 22px;background:var(--black);color:#fff;font-weight:500}
+.btn.pink{background:var(--pink)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;color:var(--ink)!important}
+.chk input{min-height:auto!important;width:20px;height:20px;accent-color:var(--pink)}
+@media(max-width:600px){.quick{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="top">
     <svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mh" gradientUnits="userSpaceOnUse" cx="196" cy="168" r="270"><stop offset="0" stop-color="#ffb3d4"/><stop offset=".38" stop-color="#ff6aa8"/><stop offset=".75" stop-color="#e0337a"/><stop offset="1" stop-color="#a8195a"/></radialGradient></defs><path d="M256 394 C150 322 102 264 102 204 C102 158 138 126 180 126 C214 126 240 146 256 174 C272 146 298 126 332 126 C374 126 410 158 410 204 C410 264 362 322 256 394 Z" fill="url(#mh)"/></svg><h1><b>시야링크</b><small id="count">내가 만든 것들로 바로 가는 내 페이지</small></h1>
-    <button class="tool" id="instBtn" type="button" hidden>앱 설치</button><button class="tool" id="scanBtn" type="button">새로 찾기</button>
+    <button class="tool" id="instBtn" type="button" hidden>앱 설치</button>
+    <button class="tool" id="editBtn" type="button">정리함</button>
   </div>
-  <input id="q" type="search" placeholder="제목·메모로 찾기" autocomplete="off">
+  <input id="q" type="search" placeholder="제목·설명으로 찾기" autocomplete="off">
 </div></header>
 <nav class="chips" id="chips"></nav>
 <main><div class="wrap">
+  <div class="tools">
+    <button class="add" id="addBtn" type="button">＋ 내가 만든 것 넣기</button>
+    <button class="add plain" id="resetBtn" type="button">기본 목록으로 되돌리기</button>
+  </div>
   <p class="note" id="status"></p>
   <div id="list"></div>
+  <section class="refbox" id="refs">
+    <h2>나중에 볼 링크 <span id="refCount"></span></h2>
+    <p>참고할 외부 링크를 설명과 함께 넣어 두세요. 10개가 넘으면 가장 오래된 것부터 자동으로 지워져요.</p>
+    <form class="quick" id="rfrm">
+      <input id="rDesc" placeholder="간단한 설명" maxlength="60" aria-label="간단한 설명">
+      <input id="rUrl" type="url" placeholder="https://" aria-label="주소" required>
+      <button type="submit">넣기</button>
+    </form>
+    <div id="refList"></div>
+  </section>
 </div></main>
 
+<dialog id="dlg"><form class="f" id="frm">
+  <h3 id="fh">내가 만든 것 넣기</h3>
+  <label>주소<input id="fUrl" type="url" required placeholder="https://…"></label>
+  <label>제목<input id="fTitle" maxlength="80" placeholder="비우면 주소로 표시돼요"></label>
+  <label>서랍<select id="fCat"></select></label>
+  <label id="newCatL" hidden>새 서랍 이름<input id="fNewCat" maxlength="20"></label>
+  <label>메모 (선택)<input id="fNote" maxlength="60"></label>
+  <label class="chk"><input type="checkbox" id="fPin">맨 위에 고정</label>
+  <div class="row">
+    <button type="button" class="btn ghost" id="fDel" hidden>지우기</button>
+    <button type="button" class="btn ghost" id="fCancel">취소</button>
+    <button type="submit" class="btn pink">저장</button>
+  </div>
+</form></dialog>
 <div id="toast"></div>
-
 <script>
 {
-const COLORS={"배포 앱":"#ff3d8b","업무":"#5c5664","연구":"#8a5cf6","배움":"#0fa68f","독서":"#e8a317","앱":"#ff7aae","생활":"#9a929d"};
+const COLORS={"존중주간·부천다움":"#ff3d8b","일쉼·재단":"#5c5664","도구":"#0fa68f","독서":"#e8a317","창작":"#8a5cf6","배포 앱":"#ff7aae"};
 const PAL=["#ff3d8b","#5c5664","#8a5cf6","#0fa68f","#e8a317","#ff7aae"];
-const USERS=["sooki-scarlet","commonsiya"],SELF="siyalink";
-const KEY="siyalink.v1",SK="siyalink.scan",HOURS=6;
+const MK="siyalink.mine",RK="siyalink.refs",OK="siyalink.opened",MAXREF=10;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okUrl=u=>/^https?:\/\//i.test(String(u||""));
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
-const norm=u=>String(u||"").replace(/\/+$/,"").toLowerCase();
+const norm=u=>String(u||"").trim().replace(/\/+$/,"").toLowerCase();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
-let local=[],shared={links:[],hide:[],rename:{}},scanned=[],cat="전체",q="",editing=null,storeOk=true,note="";
-try{local=(JSON.parse(ls.get(KEY)||"[]")||[]).filter(i=>!i.del)}catch(e){local=[]}
-try{const c=JSON.parse(ls.get(SK)||"null");if(c&&c.list)scanned=c.list}catch(e){}
-let opened={};try{opened=JSON.parse(ls.get("siyalink.opened")||"{}")||{}}catch(e){}
-function persist(){storeOk=ls.set(KEY,JSON.stringify(local))}
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let base=[],mine=ls.get(MK,{added:[],hidden:[],edits:{}}),refs=ls.get(RK,[]),opened=ls.get(OK,{});
+mine.added=mine.added||[];mine.hidden=mine.hidden||[];mine.edits=mine.edits||{};
+let cat="전체",q="",editing=null,storeOk=true;
+const saveMine=()=>{storeOk=ls.set(MK,mine)};
 const colorOf=c=>{if(COLORS[c])return COLORS[c];let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
 
-/* 모든 기기 공통 목록 = 자동으로 찾은 배포 앱 + links.json(클로드가 관리) / 이 기기에만 = local */
+/* 목록 = 기본 목록(links.json) + 이 기기에서 넣은 것, 고친 것·지운 것 반영 */
 function all(){
-  const hide=new Set((shared.hide||[]).map(norm)),seen=new Set(),out=[];
-  const push=(i,kind)=>{const k=norm(i.url);if(!okUrl(i.url)||hide.has(k)||seen.has(k))return;seen.add(k);
-    out.push({...i,id:i.id||("x"+k),kind,title:(shared.rename||{})[i.url]||(shared.rename||{})[k]||i.title||host(i.url),opened:opened[k]||0})};
-  (shared.links||[]).forEach(i=>push(i,"shared"));
-  scanned.forEach(i=>push(i,"scan"));
-  return out;
+  const hid=new Set(mine.hidden.map(norm)),out=[],seen=new Set();
+  base.forEach((b,j)=>{const k=norm(b.url);if(hid.has(k)||seen.has(k))return;seen.add(k);out.push({...b,...(mine.edits[k]||{}),key:k,kind:"base",o:j})});
+  mine.added.forEach((a,j)=>{const k=norm(a.url);if(seen.has(k))return;seen.add(k);out.push({...a,key:k,kind:"mine",o:-1-j})});
+  return out.map(i=>({...i,title:i.title||host(i.url),opened:opened[i.key]||0}));
 }
-const cats=L=>{const s=Object.keys(COLORS);for(const i of L)if(i.cat&&!s.includes(i.cat))s.push(i.cat);return s.filter(c=>L.some(i=>i.cat===c))};
+const cats=L=>{const s=[];for(const i of L)if(i.cat&&!s.includes(i.cat))s.push(i.cat);return s};
 
 function row(i){
-  return `<li style="--c:${colorOf(i.cat||"")}"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(norm(i.url))}"><i></i><div><span>${esc(i.title)}</span><em>${esc(i.note||host(i.url))}</em></div></a>
+  return `<li style="--c:${colorOf(i.cat||"")}"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(i.key)}"><i></i><div><span>${esc(i.title)}</span><em>${esc(i.note||host(i.url))}</em></div></a>
   <button class="sm cp" type="button" data-u="${esc(i.url)}" aria-label="주소 복사">복사</button>
-</li>`;
+  <button class="sm ed" type="button" data-e="${esc(i.key)}">편집</button></li>`;
 }
 function render(){
   const L=all(),C=cats(L);
-  $("#chips").innerHTML=["전체","고정",...C].map(c=>`<button class="chip${c===cat?" on":""}" type="button" data-c="${esc(c)}">${C.includes(c)?`<i style="background:${colorOf(c)};color:${colorOf(c)}"></i>`:""}${esc(c)}</button>`).join("");
-  $("#count").textContent=L.length?`링크 ${L.length}개 · 서랍 ${C.length}개`:"내가 만든 것들로 바로 가는 내 페이지";
-  $("#status").textContent=storeOk?note:"이 브라우저는 저장을 막고 있어요. 시크릿 모드인지 확인해 주세요.";
+  $("#chips").innerHTML=["전체","고정",...C,"나중에 볼 링크"].map(c=>`<button class="chip${c===cat?" on":""}" type="button" data-c="${esc(c)}">${C.includes(c)?`<i style="background:${colorOf(c)}"></i>`:""}${esc(c)}</button>`).join("");
+  $("#count").textContent=`만든 것 ${L.length} · 볼 링크 ${refs.length}`;
+  $("#status").textContent=storeOk?"":"이 브라우저는 저장을 막고 있어요. 시크릿 모드인지 확인해 주세요.";
+  const onlyRefs=cat==="나중에 볼 링크";
+  $("#list").hidden=onlyRefs;
+  renderRefs();
+  if(onlyRefs)return;
   const k=q.trim().toLowerCase();
   let v=L.filter(i=>!k||(i.title+" "+(i.note||"")+" "+(i.cat||"")+" "+i.url).toLowerCase().includes(k));
   if(cat==="고정")v=v.filter(i=>i.pin);else if(cat!=="전체")v=v.filter(i=>i.cat===cat);
-  v.sort((a,b)=>String(b.t||"").localeCompare(String(a.t||""),undefined,{numeric:true}));
-  if(!L.length){$("#list").innerHTML=`<div class="empty"><p>배포된 앱을 찾는 중이에요…</p></div>`;return}
+  v.sort((a,b)=>a.o-b.o);
+  if(!L.length){$("#list").innerHTML=`<p class="empty">목록을 불러오는 중이에요…</p>`;return}
   if(!v.length){$("#list").innerHTML=`<p class="empty">찾는 링크가 없어요.</p>`;return}
   let h="";
   if(cat==="전체"&&!k){
     const p=v.filter(i=>i.pin);
-    if(p.length)h+=`<h2>고정</h2><div class="pins">${p.map(i=>`<a class="pin" style="--c:${colorOf(i.cat||"")}" href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(norm(i.url))}"><b>${esc(i.title)}</b><em>${esc(i.cat||"")}</em></a>`).join("")}</div>`;
+    if(p.length)h+=`<h2>고정</h2><div class="pins">${p.map(i=>`<a class="pin" href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(i.key)}"><b>${esc(i.title)}</b><em>${esc(i.cat||"")}</em></a>`).join("")}</div>`;
     const r=v.filter(i=>i.opened).sort((a,b)=>b.opened-a.opened).slice(0,5);
     if(r.length)h+=`<h2>최근 연 것</h2><ul>${r.map(row).join("")}</ul>`;
-    for(const c of C){const g=v.filter(i=>i.cat===c);if(g.length)h+=`<h2><i style="background:${colorOf(c)};color:${colorOf(c)}"></i>${esc(c)} <span>${g.length}</span></h2><ul>${g.map(row).join("")}</ul>`}
+    for(const c of C){const g=v.filter(i=>i.cat===c);if(g.length)h+=`<h2><i style="background:${colorOf(c)}"></i>${esc(c)} <span>${g.length}</span></h2><ul>${g.map(row).join("")}</ul>`}
     const etc=v.filter(i=>!i.cat);if(etc.length)h+=`<h2>기타</h2><ul>${etc.map(row).join("")}</ul>`;
   }else h=`<ul>${v.map(row).join("")}</ul>`;
   $("#list").innerHTML=h;
 }
-$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;render()}});
+function renderRefs(){
+  const k=q.trim().toLowerCase();
+  const v=[...refs].sort((a,b)=>b.t-a.t).filter(r=>!k||(r.desc+" "+r.url).toLowerCase().includes(k));
+  $("#refCount").textContent=`${refs.length}/${MAXREF}`;
+  $("#refList").innerHTML=v.length?`<ul>${v.map(r=>`<li><a class="reflink" href="${esc(r.url)}" target="_blank" rel="noopener"><span>${esc(r.desc||host(r.url))}</span><em>${esc(r.url)}</em></a><button class="sm cp" type="button" data-u="${esc(r.url)}">복사</button><button class="sm del" type="button" data-r="${esc(r.id)}">지우기</button></li>`).join("")}</ul>`:"";
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;render();if(cat==="나중에 볼 링크")$("#refs").scrollIntoView({behavior:"smooth"})}});
 $("#q").addEventListener("input",e=>{q=e.target.value;render()});
-async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(x){toast("복사가 막혔어요")}}
-$("#list").addEventListener("click",e=>{
-  const cp=e.target.closest(".cp");if(cp){e.preventDefault();copy(cp.dataset.u,"주소를 복사했어요");return}
-  const a=e.target.closest("a[data-k]");
-  if(a){opened[a.dataset.k]=Date.now();ls.set("siyalink.opened",JSON.stringify(opened));setTimeout(render,300)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("주소를 복사했어요")}catch(x){toast("복사가 막혔어요")}}
+document.addEventListener("click",e=>{
+  const cp=e.target.closest(".cp");if(cp){e.preventDefault();copy(cp.dataset.u);return}
+  const ed=e.target.closest("[data-e]");if(ed){openForm(all().find(i=>i.key===ed.dataset.e));return}
+  const rd=e.target.closest("[data-r]");if(rd){refs=refs.filter(r=>r.id!==rd.dataset.r);ls.set(RK,refs);render();toast("지웠어요");return}
+  const a=e.target.closest("a[data-k]");if(a){opened[a.dataset.k]=Date.now();ls.set(OK,opened);setTimeout(render,300)}
 });
-/* links.json: 클로드가 관리하는 공통 목록(추가·제목 바꾸기·숨기기) */
-async function loadShared(){
-  try{const r=await fetch("links.json",{cache:"no-store"});if(r.ok){const j=await r.json();shared={links:j.links||[],hide:j.hide||[],rename:j.rename||{}};render()}}catch(e){}
+$("#editBtn").addEventListener("click",()=>{const on=document.body.classList.toggle("edit");$("#editBtn").classList.toggle("on",on);$("#editBtn").textContent=on?"정리 끝":"정리함"});
+
+/* 내가 만든 것: 넣기·고치기·지우기 */
+function fillCats(sel){const o=[...new Set([...Object.keys(COLORS),...cats(all())])];$("#fCat").innerHTML=o.map(c=>`<option${c===sel?" selected":""}>${esc(c)}</option>`).join("")+`<option value="__new">＋ 새 서랍 만들기</option>`;$("#newCatL").hidden=true}
+$("#fCat").addEventListener("change",e=>{$("#newCatL").hidden=e.target.value!=="__new"});
+function openForm(i){
+  editing=i||null;$("#fh").textContent=i?"고치기":"내가 만든 것 넣기";
+  $("#fTitle").value=i?.title||"";$("#fUrl").value=i?.url||"";$("#fNote").value=i?.note||"";$("#fPin").checked=!!i?.pin;$("#fNewCat").value="";
+  fillCats(i?.cat||(C0()));
+  const d=$("#fDel");d.hidden=!i;d.textContent="지우기";d.dataset.arm="";
+  $("#dlg").showModal();
 }
-/* GitHub에서 배포된 앱 자동으로 찾기 */
-async function gh(path){const r=await fetch("https://api.github.com"+path,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return r.json()}
-async function deployUrl(r){
-  try{
-    const ds=await gh(`/repos/${r.full_name}/deployments?per_page=10`);
-    for(const d of ds||[]){
-      if(/github-pages|preview/i.test(d.environment))continue;
-      const st=await gh(`/repos/${r.full_name}/deployments/${d.id}/statuses?per_page=5`);
-      const ok=(st||[]).find(x=>x.state==="success"&&x.environment_url);
-      if(ok){let u=ok.environment_url;const rn=r.name.toLowerCase().replace(/[^a-z0-9-]/g,"-");
-        try{const h=new URL(u).hostname;if(/\.vercel\.app$/i.test(h)&&h.startsWith(rn+"-"))u=`https://${rn}.vercel.app/`}catch(e){}
-        return {url:u,src:/vercel/i.test(u)?"Vercel":d.environment}}
-    }
-  }catch(e){if(e.status===403)throw e}
-  return null;
-}
-async function scan(force){
-  try{const c=JSON.parse(ls.get(SK)||"null");if(!force&&c&&Date.now()-c.at<HOURS*36e5){scanned=c.list;return}}catch(e){}
-  note="배포된 앱을 찾는 중…";render();
-  try{
-    const repos=[];for(const u of USERS){try{repos.push(...await gh(`/users/${u}/repos?per_page=100&sort=pushed`))}catch(e){if(e.status!==404)throw e}}
-    const out=[];
-    for(const r of repos){
-      if(r.name.toLowerCase()===SELF||r.fork||r.archived)continue;
-      const title=(r.description&&r.description.trim())||r.name,base={title,cat:"배포 앱",t:r.pushed_at};
-      const urls=new Map();
-      if(r.homepage&&okUrl(r.homepage))urls.set(norm(r.homepage),{url:r.homepage,src:/vercel/i.test(r.homepage)?"Vercel":"웹사이트"});
-      if(r.has_pages){const o=r.owner.login.toLowerCase();const pu=r.name.toLowerCase()===`${o}.github.io`?`https://${o}.github.io/`:`https://${o}.github.io/${r.name}/`;urls.set(norm(pu),{url:pu,src:"GitHub Pages"})}
-      if(!(r.homepage&&/vercel\.app/i.test(r.homepage))){const d=await deployUrl(r);if(d)urls.set(norm(d.url),d)}
-      for(const v of urls.values())out.push({...base,url:v.url,note:`${v.src} · ${r.name}`});
-    }
-    scanned=out;ls.set(SK,JSON.stringify({at:Date.now(),list:out}));note="";
-  }catch(e){note=e.status===403?"GitHub 조회가 잠시 막혔어요. 저장해 둔 목록을 보여 드려요.":"인터넷이 안 돼서 저장해 둔 목록을 보여 드려요."}
-  render();
-}
-$("#scanBtn").addEventListener("click",async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="찾는 중…";await scan(true);b.disabled=false;b.textContent="새로 찾기";toast(note||"배포 목록을 새로 찾았어요")});
+const C0=()=>(cat!=="전체"&&cat!=="고정"&&cat!=="나중에 볼 링크")?cat:"일쉼·재단";
+$("#addBtn").addEventListener("click",()=>openForm(null));
+$("#fCancel").addEventListener("click",()=>$("#dlg").close());
+$("#fDel").addEventListener("click",e=>{
+  const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="한 번 더 누르면 지워져요";return}
+  if(editing.kind==="base"){mine.hidden.push(editing.key);delete mine.edits[editing.key]}else mine.added=mine.added.filter(a=>norm(a.url)!==editing.key);
+  saveMine();render();$("#dlg").close();toast("지웠어요");
+});
+$("#frm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const url=$("#fUrl").value.trim();if(!okUrl(url)){toast("http(s):// 주소만 넣을 수 있어요");return}
+  let c=$("#fCat").value;if(c==="__new")c=$("#fNewCat").value.trim()||"기타";
+  const body={title:$("#fTitle").value.trim()||host(url),url,cat:c,note:$("#fNote").value.trim(),pin:$("#fPin").checked};
+  if(!editing){if(all().some(i=>i.key===norm(url))){toast("이미 있는 주소예요");return}mine.added.unshift({...body,t:Date.now()})}
+  else if(editing.kind==="base"){
+    if(norm(url)!==editing.key){mine.hidden.push(editing.key);delete mine.edits[editing.key];mine.added.unshift({...body,t:Date.now()})}
+    else mine.edits[editing.key]=body;
+  }else{const a=mine.added.find(a=>norm(a.url)===editing.key);Object.assign(a,body)}
+  saveMine();render();$("#dlg").close();toast("저장했어요");
+});
+$("#resetBtn").addEventListener("click",e=>{
+  const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="한 번 더 누르면 되돌려요 (넣은 것·고친 것이 사라져요)";setTimeout(()=>{b.dataset.arm="";b.textContent="기본 목록으로 되돌리기"},4000);return}
+  mine={added:[],hidden:[],edits:{}};saveMine();b.dataset.arm="";b.textContent="기본 목록으로 되돌리기";render();toast("기본 목록으로 되돌렸어요");
+});
+
+/* 나중에 볼 링크: 설명 + 주소, 10개 넘으면 오래된 것부터 자동 삭제 */
+$("#rfrm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const url=$("#rUrl").value.trim();if(!okUrl(url)){toast("http(s):// 주소만 넣을 수 있어요");return}
+  if(refs.some(r=>norm(r.url)===norm(url))){toast("이미 있는 링크예요");return}
+  refs.push({id:uid(),desc:$("#rDesc").value.trim(),url,t:Date.now()});
+  let cut=0;refs.sort((a,b)=>b.t-a.t);while(refs.length>MAXREF){refs.pop();cut++}
+  ls.set(RK,refs);$("#rDesc").value="";$("#rUrl").value="";render();
+  toast(cut?`넣었어요 · 오래된 ${cut}개는 지웠어요`:"넣었어요");
+});
+
+/* 기본 목록 불러오기 (모든 기기 공통) */
+const cached=ls.get("siyalink.base",null);if(cached)base=cached;
+fetch("links.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.links)){base=j.links.filter(x=>okUrl(x.url)&&!(j.hide||[]).map(norm).includes(norm(x.url)));ls.set("siyalink.base",base);render()}}).catch(()=>{});
 
 /* 앱 설치 */
 let deferred=null;
@@ -199,7 +279,7 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;
 $("#instBtn").addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("#instBtn").hidden=true});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-render();loadShared();scan(false);
+render();
 }
 </script>
 </body>
