@@ -117,7 +117,7 @@ form.f input:focus,form.f select:focus{border-color:var(--pink);outline:none}
 <nav class="chips" id="chips"></nav>
 <main><div class="wrap">
   <div class="tools">
-    <button class="add" id="addBtn" type="button">＋ 내가 만든 것 넣기</button>
+    <button class="add" id="addBtn" type="button">＋ 링크 넣기</button>
     <button class="add plain2" id="bkBtn" type="button">백업 · 복원</button><button class="add danger" id="resetBtn" type="button">초기화</button>
   </div>
   <p class="note" id="status"></p>
@@ -135,7 +135,7 @@ form.f input:focus,form.f select:focus{border-color:var(--pink);outline:none}
 </div></main>
 
 <dialog id="dlg"><form class="f" id="frm">
-  <h3 id="fh">내가 만든 것 넣기</h3>
+  <h3 id="fh">링크 넣기</h3>
   <label>주소<input id="fUrl" type="url" required placeholder="https://…"></label>
   <label>제목<input id="fTitle" maxlength="80" placeholder="비우면 주소로 표시돼요"></label>
   <label>서랍<select id="fCat"></select></label>
@@ -236,7 +236,7 @@ $("#editBtn").addEventListener("click",()=>{const on=document.body.classList.tog
 function fillCats(sel){const o=[...new Set([...Object.keys(COLORS),...cats(all())])];$("#fCat").innerHTML=o.map(c=>`<option${c===sel?" selected":""}>${esc(c)}</option>`).join("")+`<option value="__new">＋ 새 서랍 만들기</option>`;$("#newCatL").hidden=true}
 $("#fCat").addEventListener("change",e=>{$("#newCatL").hidden=e.target.value!=="__new"});
 function openForm(i){
-  editing=i||null;$("#fh").textContent=i?"고치기":"내가 만든 것 넣기";
+  editing=i||null;$("#fh").textContent=i?"고치기":"링크 넣기";
   $("#fTitle").value=i?.title||"";$("#fUrl").value=i?.url||"";$("#fNote").value=i?.note||"";$("#fPin").checked=!!i?.pin;$("#fNewCat").value="";
   fillCats(i?.cat||(C0()));
   const d=$("#fDel");d.hidden=!i;d.textContent="지우기";d.dataset.arm="";
