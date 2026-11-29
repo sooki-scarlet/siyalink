@@ -80,6 +80,13 @@ body.edit .tools{display:grid}
 .sm.del{color:#c2185b}
 .sm.mv{min-width:40px;padding:0;font-size:16px}
 body.edit #list .cp{display:none}
+.grip{flex:none;width:36px;min-height:44px;align-items:center;justify-content:center;font-size:22px;color:#a59bab;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+body.edit .grip{display:inline-flex}
+body.edit li a{padding-left:4px}
+.sm.mv{display:none!important}
+body.edit.nodnd .sm.mv{display:inline-flex!important}
+body.nodnd .grip{display:none!important}
+li.ghost{background:var(--pinkbg);opacity:.7}
 body.edit li{gap:4px}
 .refbox{margin-top:34px;padding:18px;border-radius:18px;background:var(--soft);border:1.5px solid var(--line)}
 .refbox h2{margin:0 0 4px}
@@ -159,9 +166,10 @@ form.f input:focus,form.f select:focus{border-color:var(--pink);outline:none}
   <div class="row"><button type="button" class="btn ghost" id="bkClose">닫기</button><button type="submit" class="btn pink">복원하기</button></div>
 </form></dialog>
 <div id="toast"></div>
+<script src="sortable.min.js"></script>
 <script>
 {
-const COLORS={"업무":"#5c5664","행사·캠페인":"#ff3d8b","개인":"#8a5cf6"};
+const COLORS={"NOW":"#ff3d8b","업무":"#5c5664","행사·캠페인":"#e8a317","개인":"#8a5cf6"};
 const PAL=["#ff3d8b","#5c5664","#8a5cf6","#0fa68f","#e8a317","#ff7aae"];
 const MK="siyalink.mine",RK="siyalink.refs",OK="siyalink.opened",MAXREF=10;
 const $=s=>document.querySelector(s);
@@ -186,12 +194,12 @@ function all(){
   const rank=new Map(mine.order.map((k,j)=>[k,j]));
   return out.map(i=>({...i,title:i.title||host(i.url),opened:opened[i.key]||0,r:rank.has(i.key)?rank.get(i.key):1e6+i.o}));
 }
-const cats=L=>{const s=[];for(const i of L)if(i.cat&&!s.includes(i.cat))s.push(i.cat);return s};
+const cats=L=>{const s=Object.keys(COLORS).filter(c=>L.some(i=>i.cat===c));for(const i of L)if(i.cat&&!s.includes(i.cat))s.push(i.cat);return s};
 
 function row(i){
-  return `<li style="--c:${colorOf(i.cat||"")}"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(i.key)}"><i></i><div><span>${esc(i.title)}</span><em>${esc(i.note||host(i.url))}</em></div></a>
+  return `<li data-key="${esc(i.key)}" style="--c:${colorOf(i.cat||"")}"><span class="grip ed" aria-label="끌어서 순서 바꾸기">≡</span><a href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(i.key)}"><i></i><div><span>${esc(i.title)}</span><em>${esc(i.note||host(i.url))}</em></div></a>
   <button class="sm cp" type="button" data-u="${esc(i.url)}" aria-label="주소 복사">복사</button>
-  <button class="sm ed mv" type="button" data-mv="-1" data-k2="${esc(i.key)}" aria-label="위로">↑</button><button class="sm ed mv" type="button" data-mv="1" data-k2="${esc(i.key)}" aria-label="아래로">↓</button>
+  <button class="sm ed mv nodrag" type="button" data-mv="-1" data-k2="${esc(i.key)}" aria-label="위로">↑</button><button class="sm ed mv nodrag" type="button" data-mv="1" data-k2="${esc(i.key)}" aria-label="아래로">↓</button>
   <button class="sm ed" type="button" data-e="${esc(i.key)}">편집</button></li>`;
 }
 function render(){
@@ -215,10 +223,11 @@ function render(){
     if(p.length)h+=`<h2>고정</h2><div class="pins">${p.map(i=>`<a class="pin" href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(i.key)}"><b>${esc(i.title)}</b><em>${esc(i.cat||"")}</em></a>`).join("")}</div>`;
     const r=v.filter(i=>i.opened).sort((a,b)=>b.opened-a.opened).slice(0,5);
     if(r.length)h+=`<h2>최근 연 것</h2><ul>${r.map(row).join("")}</ul>`;
-    for(const c of C){const g=v.filter(i=>i.cat===c);if(g.length)h+=`<h2><i style="background:${colorOf(c)}"></i>${esc(c)} <span>${g.length}</span></h2><ul>${g.map(row).join("")}</ul>`}
+    for(const c of C){const g=v.filter(i=>i.cat===c);if(g.length)h+=`<h2><i style="background:${colorOf(c)}"></i>${esc(c)} <span>${g.length}</span></h2><ul class="sortable">${g.map(row).join("")}</ul>`}
     const etc=v.filter(i=>!i.cat);if(etc.length)h+=`<h2>기타</h2><ul>${etc.map(row).join("")}</ul>`;
-  }else h=`<ul>${v.map(row).join("")}</ul>`;
+  }else h=`<ul class="sortable">${v.map(row).join("")}</ul>`;
   $("#list").innerHTML=h;
+  makeSortable();
 }
 function renderRefs(){
   const k=q.trim().toLowerCase();
@@ -236,8 +245,25 @@ document.addEventListener("click",e=>{
   const rd=e.target.closest("[data-r]");if(rd){refs=refs.filter(r=>r.id!==rd.dataset.r);ls.set(RK,refs);render();toast("지웠어요");return}
   const a=e.target.closest("a[data-k]");if(a){opened[a.dataset.k]=Date.now();ls.set(OK,opened);setTimeout(render,300)}
 });
-$("#editBtn").addEventListener("click",()=>{const on=document.body.classList.toggle("edit");$("#editBtn").classList.toggle("on",on);$("#editBtn").textContent=on?"정리 끝":"정리함"});
+$("#editBtn").addEventListener("click",()=>{const on=document.body.classList.toggle("edit");$("#editBtn").classList.toggle("on",on);$("#editBtn").textContent=on?"정리 끝":"정리함";makeSortable()});
 
+/* 드래그로 순서 바꾸기 (정리함에서, 손잡이를 잡고) */
+let sorts=[];
+function makeSortable(){
+  sorts.forEach(x=>x.destroy());sorts=[];
+  if(!window.Sortable){document.body.classList.add("nodnd");return}
+  document.body.classList.remove("nodnd");
+  if(!document.body.classList.contains("edit"))return;
+  document.querySelectorAll("#list ul.sortable").forEach(ul=>{
+    sorts.push(Sortable.create(ul,{handle:".grip",animation:150,ghostClass:"ghost",onEnd(){
+      const L=all().sort((a,b)=>a.r-b.r),keys=L.map(i=>i.key);
+      const moved=[...ul.querySelectorAll("li[data-key]")].map(li=>li.dataset.key);
+      const set=new Set(moved);const slots=keys.map((k,j)=>set.has(k)?j:-1).filter(j=>j>=0);
+      slots.forEach((j,n)=>{keys[j]=moved[n]});
+      mine.order=keys;saveMine();render();
+    }}));
+  });
+}
 /* 순서 바꾸기: 같은 서랍 안에서 한 칸씩 (이 기기에만) */
 function move(key,dir){
   const L=all().sort((a,b)=>a.r-b.r),it=L.find(i=>i.key===key);if(!it)return;
