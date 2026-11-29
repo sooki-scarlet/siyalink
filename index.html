@@ -78,6 +78,9 @@ body.edit .tools{display:grid}
 .add.danger{border:1.5px solid #f1b5b9;background:#fff6f6;color:#c62832}
 .add.danger.armed{background:#d93a44;border-color:#d93a44;color:#fff;font-weight:700}
 .sm.del{color:#c2185b}
+.sm.mv{min-width:40px;padding:0;font-size:16px}
+body.edit #list .cp{display:none}
+body.edit li{gap:4px}
 .refbox{margin-top:34px;padding:18px;border-radius:18px;background:var(--soft);border:1.5px solid var(--line)}
 .refbox h2{margin:0 0 4px}
 .refbox p{margin:0 0 12px;font-size:14px;color:var(--sub)}
@@ -158,7 +161,7 @@ form.f input:focus,form.f select:focus{border-color:var(--pink);outline:none}
 <div id="toast"></div>
 <script>
 {
-const COLORS={"존중주간·부천다움":"#ff3d8b","일쉼·재단":"#5c5664","도구":"#0fa68f","독서":"#e8a317","창작":"#8a5cf6","배포 앱":"#ff7aae"};
+const COLORS={"업무":"#5c5664","행사·캠페인":"#ff3d8b","개인":"#8a5cf6"};
 const PAL=["#ff3d8b","#5c5664","#8a5cf6","#0fa68f","#e8a317","#ff7aae"];
 const MK="siyalink.mine",RK="siyalink.refs",OK="siyalink.opened",MAXREF=10;
 const $=s=>document.querySelector(s);
@@ -169,7 +172,7 @@ const norm=u=>String(u||"").trim().replace(/\/+$/,"").toLowerCase();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let base=[],mine=ls.get(MK,{added:[],hidden:[],edits:{}}),refs=ls.get(RK,[]),opened=ls.get(OK,{});
-mine.added=mine.added||[];mine.hidden=mine.hidden||[];mine.edits=mine.edits||{};
+mine.added=mine.added||[];mine.hidden=mine.hidden||[];mine.edits=mine.edits||{};mine.order=mine.order||[];
 let cat="전체",q="",editing=null,storeOk=true;
 const saveMine=()=>{storeOk=ls.set(MK,mine)};
 const colorOf=c=>{if(COLORS[c])return COLORS[c];let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
@@ -180,13 +183,15 @@ function all(){
   const hid=new Set(mine.hidden.map(norm)),out=[],seen=new Set();
   base.forEach((b,j)=>{const k=norm(b.url);if(hid.has(k)||seen.has(k))return;seen.add(k);out.push({...b,...(mine.edits[k]||{}),key:k,kind:"base",o:j})});
   mine.added.forEach((a,j)=>{const k=norm(a.url);if(seen.has(k))return;seen.add(k);out.push({...a,key:k,kind:"mine",o:-1-j})});
-  return out.map(i=>({...i,title:i.title||host(i.url),opened:opened[i.key]||0}));
+  const rank=new Map(mine.order.map((k,j)=>[k,j]));
+  return out.map(i=>({...i,title:i.title||host(i.url),opened:opened[i.key]||0,r:rank.has(i.key)?rank.get(i.key):1e6+i.o}));
 }
 const cats=L=>{const s=[];for(const i of L)if(i.cat&&!s.includes(i.cat))s.push(i.cat);return s};
 
 function row(i){
   return `<li style="--c:${colorOf(i.cat||"")}"><a href="${esc(i.url)}" target="_blank" rel="noopener" data-k="${esc(i.key)}"><i></i><div><span>${esc(i.title)}</span><em>${esc(i.note||host(i.url))}</em></div></a>
   <button class="sm cp" type="button" data-u="${esc(i.url)}" aria-label="주소 복사">복사</button>
+  <button class="sm ed mv" type="button" data-mv="-1" data-k2="${esc(i.key)}" aria-label="위로">↑</button><button class="sm ed mv" type="button" data-mv="1" data-k2="${esc(i.key)}" aria-label="아래로">↓</button>
   <button class="sm ed" type="button" data-e="${esc(i.key)}">편집</button></li>`;
 }
 function render(){
@@ -201,7 +206,7 @@ function render(){
   const k=q.trim().toLowerCase();
   let v=L.filter(i=>!k||(i.title+" "+(i.note||"")+" "+(i.cat||"")+" "+i.url).toLowerCase().includes(k));
   if(cat==="고정")v=v.filter(i=>i.pin);else if(cat!=="전체")v=v.filter(i=>i.cat===cat);
-  v.sort((a,b)=>a.o-b.o);
+  v.sort((a,b)=>a.r-b.r);
   if(!L.length){$("#list").innerHTML=`<p class="empty">목록을 불러오는 중이에요…</p>`;return}
   if(!v.length){$("#list").innerHTML=`<p class="empty">찾는 링크가 없어요.</p>`;return}
   let h="";
@@ -226,12 +231,20 @@ $("#q").addEventListener("input",e=>{q=e.target.value;render()});
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("주소를 복사했어요")}catch(x){toast("복사가 막혔어요")}}
 document.addEventListener("click",e=>{
   const cp=e.target.closest(".cp");if(cp){e.preventDefault();copy(cp.dataset.u);return}
+  const mv=e.target.closest("[data-mv]");if(mv){move(mv.dataset.k2,+mv.dataset.mv);return}
   const ed=e.target.closest("[data-e]");if(ed){openForm(all().find(i=>i.key===ed.dataset.e));return}
   const rd=e.target.closest("[data-r]");if(rd){refs=refs.filter(r=>r.id!==rd.dataset.r);ls.set(RK,refs);render();toast("지웠어요");return}
   const a=e.target.closest("a[data-k]");if(a){opened[a.dataset.k]=Date.now();ls.set(OK,opened);setTimeout(render,300)}
 });
 $("#editBtn").addEventListener("click",()=>{const on=document.body.classList.toggle("edit");$("#editBtn").classList.toggle("on",on);$("#editBtn").textContent=on?"정리 끝":"정리함"});
 
+/* 순서 바꾸기: 같은 서랍 안에서 한 칸씩 (이 기기에만) */
+function move(key,dir){
+  const L=all().sort((a,b)=>a.r-b.r),it=L.find(i=>i.key===key);if(!it)return;
+  const same=L.filter(i=>(i.cat||"")===(it.cat||"")),j=same.indexOf(it),t=same[j+dir];if(!t)return;
+  const a=L.indexOf(it),b=L.indexOf(t);[L[a],L[b]]=[L[b],L[a]];
+  mine.order=L.map(i=>i.key);saveMine();render();
+}
 /* 내가 만든 것: 넣기·고치기·지우기 */
 function fillCats(sel){const o=[...new Set([...Object.keys(COLORS),...cats(all())])];$("#fCat").innerHTML=o.map(c=>`<option${c===sel?" selected":""}>${esc(c)}</option>`).join("")+`<option value="__new">＋ 새 서랍 만들기</option>`;$("#newCatL").hidden=true}
 $("#fCat").addEventListener("change",e=>{$("#newCatL").hidden=e.target.value!=="__new"});
@@ -242,7 +255,7 @@ function openForm(i){
   const d=$("#fDel");d.hidden=!i;d.textContent="지우기";d.dataset.arm="";
   $("#dlg").showModal();
 }
-const C0=()=>(cat!=="전체"&&cat!=="고정"&&cat!=="나중에 볼 링크")?cat:"일쉼·재단";
+const C0=()=>(cat!=="전체"&&cat!=="고정"&&cat!=="나중에 볼 링크")?cat:"업무";
 $("#addBtn").addEventListener("click",()=>openForm(null));
 $("#fCancel").addEventListener("click",()=>$("#dlg").close());
 $("#fDel").addEventListener("click",e=>{

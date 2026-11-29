@@ -1,21 +1,101 @@
 {
   "links": [
-    {"title": "감정노동 존중주간 · 부천다움 2026", "url": "https://respect-week.vercel.app/", "cat": "존중주간·부천다움", "note": "참여기관 신청·존중시민 추천 안내 페이지"},
-    {"title": "존중의 한마디 (베타)", "url": "https://quiz-talk.vercel.app/", "cat": "존중주간·부천다움", "note": "대사를 골라 보는 나의 존중 대응 유형 게임"},
-    {"title": "오후 반차", "url": "https://respect-citizen-adult.vercel.app/", "cat": "존중주간·부천다움", "note": "존중시민 성인편"},
-    {"title": "아름다운 손, 빛나는 삶", "url": "https://sooki-scarlet.github.io/26hands-story/", "cat": "일쉼·재단", "note": "2026 국제가사노동자의 날 이야기"},
-    {"title": "임산부 프리패스 — 일쉼센터", "url": "https://sooki-scarlet.github.io/bucheon-maternity-pass/", "cat": "일쉼·재단", "note": "증진강좌 프리패스 신청"},
-    {"title": "맘편한 임산부 우선이용 — 재단", "url": "https://sooki-scarlet.github.io/bucheon-women-foundation/", "cat": "일쉼·재단", "note": "재단 임산부 프리패스 안내"},
-    {"title": "맘편한 임산부 우선이용 — 산하기관", "url": "https://sooki-scarlet.github.io/bucheon-women-foundation2/", "cat": "일쉼·재단", "note": "재단 산하기관별 안내 버전"},
-    {"title": "퍼니 숨바꼭질 V2", "url": "https://sooki-scarlet.github.io/ilshim-quiz-v2/", "cat": "일쉼·재단", "note": "일쉼센터 4주년 이벤트 퀴즈 · 소감·전화번호 받음"},
-    {"title": "퍼니 숨바꼭질", "url": "https://sooki-scarlet.github.io/ilshim-quiz/", "cat": "일쉼·재단", "note": "일쉼센터 4주년 이벤트 퀴즈 (첫 버전)"},
-    {"title": "근태관리 — 팀용", "url": "https://sooki-scarlet.github.io/attendance-team/", "cat": "도구", "note": "주차별 근로시간 기록 (팀용)"},
-    {"title": "근태관리", "url": "https://sooki-scarlet.github.io/attendance/", "cat": "도구", "note": "주차별 근로시간 기록"},
-    {"title": "바른자세 가드", "url": "https://sooki-scarlet.github.io/posture-guard/", "cat": "도구", "note": "바른 자세 알림 도구 v0.3"},
-    {"title": "이음북클럽 (회원용)", "url": "https://sooki-scarlet.github.io/ieum_bookclub_2/", "cat": "독서", "note": "회원 로그인·모임 투표·후기 버전"},
-    {"title": "이음북클럽", "url": "https://sooki-scarlet.github.io/ieum_bookclub/", "cat": "독서", "note": "모임 기록 첫 버전"},
-    {"title": "독서동행", "url": "https://sooki-scarlet.github.io/reading-log/", "cat": "독서", "note": "개인 독서 기록 · 열리는지 확인 필요"},
-    {"title": "라벤더향이 피어난 잿빛 도시", "url": "https://sooki-scarlet.github.io/Gray-City/", "cat": "창작", "note": "창작 프로젝트"}
+    {
+      "title": "임산부 프리패스 — 일쉼센터",
+      "url": "https://sooki-scarlet.github.io/bucheon-maternity-pass/",
+      "cat": "업무",
+      "note": "증진강좌 프리패스 신청"
+    },
+    {
+      "title": "맘편한 임산부 우선이용 — 재단",
+      "url": "https://sooki-scarlet.github.io/bucheon-women-foundation/",
+      "cat": "업무",
+      "note": "재단 임산부 프리패스 안내"
+    },
+    {
+      "title": "맘편한 임산부 우선이용 — 산하기관",
+      "url": "https://sooki-scarlet.github.io/bucheon-women-foundation2/",
+      "cat": "업무",
+      "note": "재단 산하기관별 안내 버전"
+    },
+    {
+      "title": "근태관리 — 팀용",
+      "url": "https://sooki-scarlet.github.io/attendance-team/",
+      "cat": "업무",
+      "note": "주차별 근로시간 기록 (팀용)"
+    },
+    {
+      "title": "근태관리",
+      "url": "https://sooki-scarlet.github.io/attendance/",
+      "cat": "업무",
+      "note": "주차별 근로시간 기록"
+    },
+    {
+      "title": "감정노동 존중주간 · 부천다움 2026",
+      "url": "https://respect-week.vercel.app/",
+      "cat": "행사·캠페인",
+      "note": "참여기관 신청·존중시민 추천 안내 페이지"
+    },
+    {
+      "title": "존중의 한마디 (베타)",
+      "url": "https://quiz-talk.vercel.app/",
+      "cat": "행사·캠페인",
+      "note": "대사를 골라 보는 나의 존중 대응 유형 게임"
+    },
+    {
+      "title": "오후 반차",
+      "url": "https://respect-citizen-adult.vercel.app/",
+      "cat": "행사·캠페인",
+      "note": "존중시민 성인편"
+    },
+    {
+      "title": "아름다운 손, 빛나는 삶",
+      "url": "https://sooki-scarlet.github.io/26hands-story/",
+      "cat": "행사·캠페인",
+      "note": "2026 국제가사노동자의 날 이야기"
+    },
+    {
+      "title": "퍼니 숨바꼭질 V2",
+      "url": "https://sooki-scarlet.github.io/ilshim-quiz-v2/",
+      "cat": "행사·캠페인",
+      "note": "일쉼센터 4주년 이벤트 퀴즈 · 소감·전화번호 받음"
+    },
+    {
+      "title": "퍼니 숨바꼭질",
+      "url": "https://sooki-scarlet.github.io/ilshim-quiz/",
+      "cat": "행사·캠페인",
+      "note": "일쉼센터 4주년 이벤트 퀴즈 (첫 버전)"
+    },
+    {
+      "title": "바른자세 가드",
+      "url": "https://sooki-scarlet.github.io/posture-guard/",
+      "cat": "개인",
+      "note": "바른 자세 알림 도구 v0.3"
+    },
+    {
+      "title": "이음북클럽 (회원용)",
+      "url": "https://sooki-scarlet.github.io/ieum_bookclub_2/",
+      "cat": "개인",
+      "note": "회원 로그인·모임 투표·후기 버전"
+    },
+    {
+      "title": "이음북클럽",
+      "url": "https://sooki-scarlet.github.io/ieum_bookclub/",
+      "cat": "개인",
+      "note": "모임 기록 첫 버전"
+    },
+    {
+      "title": "독서동행",
+      "url": "https://sooki-scarlet.github.io/reading-log/",
+      "cat": "개인",
+      "note": "개인 독서 기록 · 열리는지 확인 필요"
+    },
+    {
+      "title": "라벤더향이 피어난 잿빛 도시",
+      "url": "https://sooki-scarlet.github.io/Gray-City/",
+      "cat": "개인",
+      "note": "창작 프로젝트"
+    }
   ],
   "hide": [],
   "rename": {}
